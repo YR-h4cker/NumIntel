@@ -1,6 +1,6 @@
-
-
-\<p align="center">   \<img src="Img/NumIntel.png" alt="NumIntel Banner" width="70%"> \</p>
+<p align="center">
+  <img src="./Img/NumIntel.png" alt="NumIntel Banner" width="70%">
+</p>
 
 # NumIntel
 
