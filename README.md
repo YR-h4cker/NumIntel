@@ -55,16 +55,19 @@ Configure your API credentials in `NumIntel.py`.
 
 - Website: [https://numverify.com/](https://numverify.com/)
 - Obtain your API Access Key.
+- Add it to NUMVERIFY_API_KEY in NumIntel.py.
 
 **Optional – Hiya**
 
 - Website: [https://www.hiya.com/](https://www.hiya.com/)
 - Obtain API credentials if you have access to its phone lookup API.
+- Add your key to HIYA_API_KEY.
 
 **Optional – Twilio**
 
 - Website: [https://www.twilio.com/](https://www.twilio.com/)
 - Obtain your Account SID and Auth Token.
+- Add them to TWILIO_SID and TWILIO_AUTH_TOKEN.
 
 Add your credentials:
 
@@ -74,9 +77,6 @@ HIYA_API_KEY = "YOUR_HIYA_API_KEY"
 TWILIO_SID = "YOUR_TWILIO_ACCOUNT_SID"
 TWILIO_AUTH_TOKEN = "YOUR_TWILIO_AUTH_TOKEN"
 ```
-
-**Security:** Never commit real API keys or authentication tokens to GitHub.
-
 ---
 
 ## Usage
