@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+.venv/
+
+# private data: never commit
+config.json
+*.db
+NumIntel_reports/
+*.txt
+!requirements.txt
+*.csv
+*.xlsx
+*.pdf
+*.html
