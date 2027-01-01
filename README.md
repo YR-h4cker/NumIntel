@@ -1,4 +1,7 @@
-Img/NumIntel.png
+<p align="center">
+  <img src="Img/NumIntel.png" alt="NumIntel Banner" width="100%">
+</p>
+
 # NumIntel
 
 **Investigate. Analyze.**
