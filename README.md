@@ -1,10 +1,6 @@
 # NumIntel
-A Python-based OSINT tool for phone number lookup, location and carrier details, and WhatsApp and Telegram link checks. Supports single and bulk searches.
 
-
-# NumIntel
-
-**Investigate. Enrich. Analyze.**
+**Investigate. Analyze.**
 
 A Python-based OSINT tool for phone number lookup, providing
 location and carrier details, line type information, and
