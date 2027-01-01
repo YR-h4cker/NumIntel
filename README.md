@@ -14,7 +14,7 @@ NumIntel is a Linux command-line tool that shows phone number details and builds
 ```bash
 sudo apt install pipx git zenity python3-tk
 pipx ensurepath
-pipx install git+https://github.com/YOUR_USERNAME/numintel.git
+pipx install git+https://github.com/YR-h4cker/NumIntel.git
 ```
 Open a new terminal and run `numintel`.
 
