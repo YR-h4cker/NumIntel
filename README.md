@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Img/NumIntel.png" alt="NumIntel Banner" width="100%">
+  <img src="Img/NumIntel.png" alt="NumIntel Banner" width="70%">
 </p>
 
 # NumIntel
