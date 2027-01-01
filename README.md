@@ -36,16 +36,48 @@ single and bulk number searches.
 
 ## Installation
 
-Coming soon.
+pip install -r requirements.txt
 
 ## Usage
 
-Coming soon.
+- Clone the Repository:
+   git clone https://github.com/YR-h4cker/NumIntel.git
+   cd NumIntel
+   python NumIntel.py
 
 ## Configuration
 
-Coming soon.
+NumIntel uses external API services for phone number intelligence and caller-name enrichment.
 
+### Required API
+
+**1. Numverify**
+- Sign up: https://numverify.com/
+- Generate your API Access Key.
+- Add it to `NUMVERIFY_API_KEY` in `NumIntel.py`.
+
+### Optional APIs
+
+**2. Hiya**
+- Website: https://www.hiya.com/
+- Obtain API credentials if you have access to its phone lookup API.
+- Add your key to `HIYA_API_KEY`.
+
+**3. Twilio**
+- Sign up: https://www.twilio.com/
+- Obtain your Account SID and Auth Token.
+- Add them to `TWILIO_SID` and `TWILIO_AUTH_TOKEN`.
+
+### Add Your API Credentials
+
+Update the API configuration section in `NumIntel.py`:
+
+```python
+NUMVERIFY_API_KEY = "YOUR_NUMVERIFY_API_KEY"
+HIYA_API_KEY = "YOUR_HIYA_API_KEY"
+TWILIO_SID = "YOUR_TWILIO_ACCOUNT_SID"
+TWILIO_AUTH_TOKEN = "YOUR_TWILIO_AUTH_TOKEN"
+```
 ## Disclaimer
 
 NumIntel is developed for educational purposes,
