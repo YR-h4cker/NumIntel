@@ -39,11 +39,9 @@ single and bulk number searches.
 pip install -r requirements.txt
 
 ## Usage
-
-- Clone the Repository:
-   git clone https://github.com/YR-h4cker/NumIntel.git
-   cd NumIntel
-   python NumIntel.py
+git clone https://github.com/YR-h4cker/NumIntel.git
+cd NumIntel
+python NumIntel.py
 
 ## Configuration
 
