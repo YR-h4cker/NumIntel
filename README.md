@@ -1,100 +1,38 @@
-<p align="center">
-  <img src="./Img/NumIntel.png" alt="NumIntel Banner" width="70%">
-</p>
+![NumIntel](assets/banner.png)
 
-# NumIntel
-
-**Investigate. Enrich. Analyze.**
-
-A Python-based OSINT tool for phone number intelligence. Retrieve available country, location, carrier, and line type information, along with WhatsApp and Telegram public-link checks. Supports single and bulk lookups.
-
----
+NumIntel is a Linux command-line tool that shows phone number details and builds reports.
 
 ## Features
+- Single and bulk lookup (parallel, resumable)
+- File picker and drag-and-drop
+- Country, region, carrier, line type, time zone
+- Cache and history
+- CSV, Excel, HTML and PDF reports with filters
+- Works offline; Numverify and Twilio keys are optional
 
-- **Phone Number Lookup:** Retrieve available phone number information.
-- **Location & Carrier:** Identify country, regional location, and network provider.
-- **Line Type Detection:** Identify the reported phone line type.
-- **Caller Name Lookup:** Retrieve caller-name information when available through supported APIs.
-- **WhatsApp & Telegram Checks:** Check publicly accessible phone-number links.
-- **Bulk Lookup:** Process multiple phone numbers.
-
----
-
-## Requirements
-
-- Python 3.10+
-- Internet connection
-- Numverify API key
-- Optional: Hiya and Twilio API credentials
-
----
-
-## Installation
-
-Clone the repository:
-
+## Install
 ```bash
-git clone https://github.com/YR-h4cker/NumIntel.git
-cd NumIntel
+sudo apt install pipx git zenity python3-tk
+pipx ensurepath
+pipx install git+https://github.com/YOUR_USERNAME/numintel.git
 ```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Configuration
-
-Configure your API credentials in `NumIntel.py`.
-
-**Required – Numverify**
-
-- Website: [https://numverify.com/](https://numverify.com/)
-- Obtain your API Access Key.
-- Add it to NUMVERIFY_API_KEY in NumIntel.py.
-
-**Optional – Hiya**
-
-- Website: [https://www.hiya.com/](https://www.hiya.com/)
-- Obtain API credentials if you have access to its phone lookup API.
-- Add your key to HIYA_API_KEY.
-
-**Optional – Twilio**
-
-- Website: [https://www.twilio.com/](https://www.twilio.com/)
-- Obtain your Account SID and Auth Token.
-- Add them to TWILIO_SID and TWILIO_AUTH_TOKEN.
-
-Add your credentials:
-
-```python
-NUMVERIFY_API_KEY = "YOUR_NUMVERIFY_API_KEY"
-HIYA_API_KEY = "YOUR_HIYA_API_KEY"
-TWILIO_SID = "YOUR_TWILIO_ACCOUNT_SID"
-TWILIO_AUTH_TOKEN = "YOUR_TWILIO_AUTH_TOKEN"
-```
----
+Open a new terminal and run `numintel`.
 
 ## Usage
-
-Run NumIntel:
-
 ```bash
-python NumIntel.py
+numintel                              # menu
+numintel -n +919876543210             # one number
+numintel -f list.txt --export all     # bulk
+numintel -f list.txt --country India --export pdf
 ```
 
-Follow the on-screen instructions to perform single or bulk phone number lookups.
+![Example output](assets/demo.svg)
 
----
+See the [user guide](docs/GUIDE.md).
 
-## Disclaimer
+## Responsible use
+Only look up numbers you have a lawful reason to process, and follow privacy laws such as India's DPDP Act or the GDPR.
+NumIntel does **not** find owner names or live locations. Region and carrier come from numbering data and can be outdated.
 
-NumIntel is intended for educational purposes, OSINT research, and authorized security investigations.
-
-Users are responsible for complying with applicable laws, privacy requirements, and third-party service terms.
-
----
+## License
+[MIT](LICENSE)
