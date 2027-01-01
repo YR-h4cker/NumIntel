@@ -98,7 +98,3 @@ NumIntel is intended for educational purposes, OSINT research, and authorized se
 Users are responsible for complying with applicable laws, privacy requirements, and third-party service terms.
 
 ---
-
-## License
-
-See the [LICENSE](LICENSE) file for details.
