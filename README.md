@@ -4,7 +4,7 @@
 
 # NumIntel
 
-**Investigate. Analyze.**
+**Investigate. Enrich. Analyze.**
 
 A Python-based OSINT tool for phone number lookup, providing
 location and carrier details, line type information, and
