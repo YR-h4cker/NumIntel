@@ -57,8 +57,21 @@ try:
     import requests
     from phonenumbers import carrier, geocoder, timezone
 except ImportError as e:
-    sys.exit(f"Missing module: {e.name}\n"
-             "Run: sudo apt install python3-phonenumbers python3-requests")
+    sys.exit(
+        f"Missing module: {e.name}\n\n"
+        "This usually means NumIntel is being run directly with a plain\n"
+        "'python' or 'python3' that doesn't have the required packages.\n\n"
+        "Recommended: install it properly instead, so every package is set up:\n"
+        "  git clone https://github.com/YR-h4cker/NumIntel.git\n"
+        "  cd NumIntel && sh install.sh\n"
+        "Then run it with the command it installs:  numintel\n\n"
+        "If you specifically want to run this file directly, install the\n"
+        "packages for THIS SAME python first:\n"
+        f"  {sys.executable} -m pip install -r requirements.txt --break-system-packages\n"
+        "(On Debian/Ubuntu/Kali, 'sudo apt install python3-phonenumbers\n"
+        "python3-requests python3-openpyxl python3-reportlab' also works for\n"
+        "the first two modules, but apt won't have every package NumIntel needs.)"
+    )
 
 CONFIG_PATH = os.path.expanduser("~/.config/numintel/config.json")
 REPORT_DIR = os.path.expanduser("~/NumIntel_reports")
@@ -67,6 +80,7 @@ CACHE_DAYS, WORKERS = 30, 5
 os.umask(0o077)  # new files are readable by you only
 DEFAULTS = {"NUMVERIFY_API_KEY": "", "TWILIO_SID": "",
             "TWILIO_AUTH_TOKEN": "", "DEFAULT_COUNTRY": "IN"}
+STATE_DEFAULTS = {"BANNER_INDEX": 0}  # remembered, but not shown in Settings
 FIELDS = ["number", "status", "international", "national", "country", "region",
           "carrier", "line_type", "time_zone", "local_time", "data_source",
           "whatsapp_url", "telegram_url", "note"]
@@ -91,25 +105,52 @@ def red(t): return color(t, "91")
 def bold(t): return color(t, "1")
 
 
-def banner():
-    print(cyan(r"""
+BANNER_TAGLINES = [
+    "Investigate. Enrich. Analyze.",
+    "Phone Number OSINT Tool",
+    "Look deeper. Decide smarter.",
+    "Numbers in. Intelligence out.",
+    "Location. Carrier. Line type.",
+    "Single number or bulk file.",
+    "Built for Linux investigators.",
+]
+BANNER_FONTS = ["standard", "slant", "small", "big", "doom", "larry3d", "banner3-D"]
+
+
+def render_banner(index):
+    """ASCII art NumIntel banner; index picks the look, wraps after 7."""
+    index %= len(BANNER_FONTS)
+    tagline = BANNER_TAGLINES[index]
+    try:
+        import pyfiglet
+        art = pyfiglet.figlet_format("NumIntel", font=BANNER_FONTS[index])
+    except ImportError:
+        art = r"""
   _   _                 ___       _       _
  | \ | |_   _ _ __ ___ |_ _|_ __ | |_ ___| |
  |  \| | | | | '_ ` _ \ | || '_ \| __/ _ \ |
  | |\  | |_| | | | | | || || | | | ||  __/ |
  |_| \_|\__,_|_| |_| |_|___|_| |_|\__\___|_|
-"""))
-    print(bold("        Phone Number Intelligence Tool\n"))
+"""
+    print(cyan(art))
+    width = max((len(ln) for ln in art.splitlines()), default=44) or 44
+    print(bold(tagline.center(width)))
+    print(cyan("=" * width) + "\n")
+
+
+def banner(config=None):
+    render_banner(config["BANNER_INDEX"] if config else 0)
 
 
 # ---------------------------------------------------------------- settings
 
 def load_config():
-    config = dict(DEFAULTS)
+    config = dict(DEFAULTS, **STATE_DEFAULTS)
+    keep = set(DEFAULTS) | set(STATE_DEFAULTS)
     try:
         with open(CONFIG_PATH, encoding="utf-8") as f:
             saved = json.load(f)
-        config.update({k: v for k, v in saved.items() if k in DEFAULTS})
+        config.update({k: v for k, v in saved.items() if k in keep})
     except FileNotFoundError:
         pass
     except (OSError, ValueError):
@@ -762,7 +803,7 @@ def main():
     if args.file:
         bulk(config, args.file, args)
         return
-    banner()
+    banner(config)
     actions = {"1": single, "2": bulk, "3": settings_menu, "4": test_keys,
                "5": history_menu}
     labels = ["Single number lookup", "Bulk lookup from file", "Settings (API keys)",
@@ -772,12 +813,17 @@ def main():
         for key, label in enumerate(labels, 1):
             print(bold(f"  [{key}] ") + label)
         print(bold("  [0] ") + "Exit")
-        print("  Tip: drag a number list here and press Enter")
+        print("  Tip: drag a number list here and press Enter, "
+              "or type 'banner' for a new look")
         choice = input(cyan("\nNumIntel > ")).strip()
         if choice == "0":
             print("Goodbye!")
             return
-        if choice in actions:
+        if choice.lower() == "banner":
+            config["BANNER_INDEX"] = (config["BANNER_INDEX"] + 1) % len(BANNER_FONTS)
+            save_config(config)
+            render_banner(config["BANNER_INDEX"])
+        elif choice in actions:
             actions[choice](config)
         elif dropped_path(choice):
             bulk(config, dropped_path(choice))
@@ -785,12 +831,8 @@ def main():
             print(red("❌ Invalid choice."))
 
 
-def run():
+if __name__ == "__main__":
     try:
         main()
     except (KeyboardInterrupt, EOFError):  # EOFError = Ctrl+D
         _quit()
-
-
-if __name__ == "__main__":
-    run()
